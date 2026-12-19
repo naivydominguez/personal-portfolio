@@ -1,0 +1,115 @@
+.login-screen {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #a5e6bc,
+      transparent 60%
+    ),
+    linear-gradient(
+      160deg,
+      #4ebba7,
+      #18558b 75%,
+      #53a6c5
+    );
+
+  color: white;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.login-container h2 {
+  font-size: 24px;
+  font-weight: 400;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+ .profile-picture {
+  width: 145px;
+  height: 145px;
+
+  border-radius: 15px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(0, 60, 100, 0.3) 50%,
+    rgba(100, 200, 255, 0.4)
+  );
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.4),
+    inset 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.password-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.password-container input {
+  width: 220px;
+  padding: 7px 10px;
+
+  background: white;
+  border: 1px solid #718c9e;
+  border-radius: 3px;
+
+  font-size: 14px;
+  color: #333;
+}
+
+.password-container input:focus {
+  outline: 2px solid #9bdfff;
+}
+
+.password-container button {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+  border: 1px solid #bdeaff;
+
+  background: linear-gradient(
+    #c4efff,
+    #429dd7 48%,
+    #07538c 52%,
+    #4ab6e8
+  );
+
+  color: white;
+  font-size: 22px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.password-container button:hover {
+  filter: brightness(1.2);
+  transform: scale(1.05);
+}
+
+.password-container button:active {
+  transform: scale(0.95);
+}
+
+.login-container p {
+  font-size: 13px;
+  color: #e0f5ff;
+}
