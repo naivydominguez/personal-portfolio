@@ -1,115 +1,207 @@
+/* Login wallpaper */
+
 .login-screen {
-  width: 100%;
-  min-height: 100vh;
+    position: fixed;
+    inset: 0;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  background:
-    radial-gradient(
-      ellipse at top left,
-      #a5e6bc,
-      transparent 60%
-    ),
-    linear-gradient(
-      160deg,
-      #4ebba7,
-      #18558b 75%,
-      #53a6c5
-    );
+    background: url("../assets/wallpapers/vista-aurora.png") center / cover no-repeat;
 
-  color: white;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: white;
+    color-scheme: light;
 }
 
+/* Login layout */
+
 .login-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(296px, 96vw);
+    text-align: center;
 }
 
 .login-container h2 {
-  font-size: 24px;
-  font-weight: 400;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    margin: 24px 0 8px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px #002d50;
 }
 
- .profile-picture {
-  width: 145px;
-  height: 145px;
+/* Glass profile frame */
 
-  border-radius: 15px;
-  border: 3px solid rgba(255, 255, 255, 0.8);
+.profile-picture {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    padding: 9px;
+    box-sizing: content-box;
+    border-radius: 14px;
 
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(255, 255, 255, 0.1) 48%,
-    rgba(0, 60, 100, 0.3) 50%,
-    rgba(100, 200, 255, 0.4)
-  );
+    background: linear-gradient(174deg,
+            #ffffffef,
+            #d2f1f69c 24%,
+            #407c8e77 48%,
+            #8cdbed99);
 
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.4),
-    inset 0 0 8px rgba(255, 255, 255, 0.7);
+    box-shadow:
+        inset 1px 1px 3px white,
+        inset -1px -1px 3px #16344c,
+        0 2px 6px #041e2c,
+        0 7px 23px #082838aa;
 }
+
+/* Flower */
+
+.profile-picture::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 5px;
+
+    background: url("../assets/profiles/flower.png") center / cover no-repeat;
+
+    box-shadow:
+        0 0 0 1px #365870,
+        0 1px 2px white;
+}
+
+/* Glass reflection */
+
+.profile-picture::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 5px;
+
+    background: linear-gradient(#ffffffab,
+            #ffffff35 54%,
+            transparent);
+
+    clip-path: ellipse(90% 54% at 50% 0%);
+
+    opacity: 0.9;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.profile-picture:hover::after {
+    opacity: 1;
+}
+
+/* Password form */
 
 .password-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    align-items: center;
+    justify-items: center;
+
+    width: min(294px, 100%);
+    gap: 5px;
 }
 
+/* Password input */
+
 .password-container input {
-  width: 220px;
-  padding: 7px 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 24px;
+    padding: 0 6px;
 
-  background: white;
-  border: 1px solid #718c9e;
-  border-radius: 3px;
+    background: white;
+    color: #222;
+    border: 1px solid #47657c;
+    border-radius: 2px;
 
-  font-size: 14px;
-  color: #333;
+    font: 12px Tahoma, Arial, sans-serif;
+
+    box-shadow:
+        inset 1px 1px 2px #888,
+        0 0 3px white;
 }
 
 .password-container input:focus {
-  outline: 2px solid #9bdfff;
+    outline: 1px solid #9bdfff;
+    box-shadow:
+        inset 1px 1px 2px #888,
+        0 0 6px #9bdfff;
 }
+
+/* Glossy buttons */
 
 .password-container button {
-  width: 34px;
-  height: 34px;
+    appearance: none;
+    box-sizing: border-box;
 
-  border-radius: 50%;
-  border: 1px solid #bdeaff;
+    display: grid;
+    place-items: center;
 
-  background: linear-gradient(
-    #c4efff,
-    #429dd7 48%,
-    #07538c 52%,
-    #4ab6e8
-  );
+    width: 30px;
+    height: 30px;
+    padding: 0;
 
-  color: white;
-  font-size: 22px;
+    border: 1px solid #244763;
+    border-radius: 50%;
 
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(#bfd6ee,
+            #547bad 47%,
+            #112b60 51%,
+            #4bb3ea);
 
-  transition: transform 0.15s, filter 0.15s;
+    color: white;
+    font: bold 20px/1 Arial, sans-serif;
+    text-shadow: 0 1px 3px #123;
+
+    box-shadow:
+        inset 0 0 2px white,
+        0 1px 3px #123;
+
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.15s;
 }
 
+/* Hint button */
+
+.password-container .hint-button {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+}
+
+/* Interactions */
+
 .password-container button:hover {
-  filter: brightness(1.2);
-  transform: scale(1.05);
+    filter: brightness(1.25);
+    box-shadow: 0 0 8px #b6faff;
 }
 
 .password-container button:active {
-  transform: scale(0.95);
+    transform: scale(0.95);
 }
 
+/* Error messages and hints */
+
 .login-container p {
-  font-size: 13px;
-  color: #e0f5ff;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: white;
+    text-shadow: 0 1px 3px #002d50;
+}
+
+.login-container p+p {
+    margin-top: 30px;
 }
