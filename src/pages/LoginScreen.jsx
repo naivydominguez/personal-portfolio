@@ -1,6 +1,6 @@
 import "../styles/LoginScreen.css";
 
-function LoginScreen() {
+function LoginScreen({onLogin}) {
     return(
         <div className="login-screen">
             <div className="login-container">
@@ -10,7 +10,7 @@ function LoginScreen() {
 
                 <div className="password-container">
                     <input type="password" placeholder="Enter password" aria-label="Password"/>
-                    <button aria-label="Log in">➜</button>
+                    <button aria-label="Log in" onClick={onLogin}>➜</button>
                 </div>
                 <p>Password hint: hello</p>
             </div>

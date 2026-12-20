@@ -4,13 +4,13 @@ import LoginScreen from "./pages/LoginScreen";
 import Desktop from "./pages/Desktop";
 
 function App() {
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  return (
-    <div>
-      {isLoggedIn ? <Desktop /> : <LoginScreen/>}
-    </div>
-  );
+  function handleLogin(){
+    setIsLoggedIn(true);
+  }
+
+  return <div>{isLoggedIn ? <Desktop /> : <LoginScreen onLogin={handleLogin}/> }</div>;
 }
 
 export default App;
