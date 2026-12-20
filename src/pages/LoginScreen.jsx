@@ -33,30 +33,29 @@ function LoginScreen({ onLogin }) {
         <div className="profile-picture"></div>
         <h2>Naivy Dominguez</h2>
 
-        <div className="password-container">
-          <form onSubmit={handleSubmit}>
-            <button
-              type="button"
-              className="hint-button"
-              aria-label="Password hint"
-              aria-expanded={showHint}
-              onClick={handleToggleHint}
-            >
-              {" "}
-              ?
-            </button>
-            <input
-              type="password"
-              placeholder="Enter password"
-              aria-label="Password"
-              onChange={handlePasswordChange}
-              value={password}
-            />
-            <button type="submit" aria-label="Log in">
-              ➜
-            </button>
-          </form>
-        </div>
+        <form className="password-container" onSubmit={handleSubmit}>
+          <button
+            type="button"
+            className="hint-button"
+            aria-label="Password hint"
+            aria-expanded={showHint}
+            onClick={handleToggleHint}
+          >
+            {" "}
+            ?
+          </button>
+          <input
+            type="password"
+            placeholder="Enter password"
+            aria-label="Password"
+            onChange={handlePasswordChange}
+            value={password}
+          />
+          <button type="submit" aria-label="Log in">
+            ➜
+          </button>
+        </form>
+
         {showHint && <p>Password hint: HelloWorld</p>}
         {error && <p role="alert">{error}</p>}
       </div>
