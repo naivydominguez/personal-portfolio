@@ -1,9 +1,10 @@
 import "../styles/Desktop.css";
+import Browser from "../components/Browser";
 
 function Desktop() {
   return (
     <div className="desktop">
-      <h1>Welcome to Naivy's Desktop!</h1>
+      <Browser />
     </div>
   );
 }
