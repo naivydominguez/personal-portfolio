@@ -1,0 +1,66 @@
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: url("../assets/wallpapers/vista-blue.png") center / cover no-repeat;
+
+    color: white;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.welcome-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 26px;
+    font-weight: 400;
+    text-shadow: 0 2px 5px #00274b;
+
+    animation: fadeIn 0.5s ease;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+
+    background: conic-gradient(white,
+            #98efff,
+            #117bc8,
+            #06368c,
+            white);
+
+    mask: radial-gradient(transparent 40%,
+            black 46%);
+
+    animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spinner,
+    .welcome-content {
+        animation: none;
+    }
+}

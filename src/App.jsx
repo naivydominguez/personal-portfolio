@@ -1,16 +1,39 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import LoginScreen from "./pages/LoginScreen";
 import Desktop from "./pages/Desktop";
+import WelcomeScreen from "./pages/WelcomeScreen";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [screen, setScreen] = useState("login");
 
-  function handleLogin(){
-    setIsLoggedIn(true);
+  useEffect(() => {
+    if (screen !== "welcome") {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setScreen("desktop");
+    }, 2500);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [screen]);
+
+  function handleLogin() {
+    setScreen("welcome");
   }
 
-  return <div>{isLoggedIn ? <Desktop /> : <LoginScreen onLogin={handleLogin}/> }</div>;
+  if (screen === "login") {
+    return <LoginScreen onLogin={handleLogin} />;
+  }
+
+  if (screen === "welcome") {
+    return <WelcomeScreen />;
+  }
+
+  return <Desktop />;
 }
 
 export default App;
