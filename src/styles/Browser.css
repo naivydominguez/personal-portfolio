@@ -1,0 +1,828 @@
+/* ================================
+   BROWSER WINDOW
+================================ */
+
+.browser-window,
+.browser-window * {
+    box-sizing: border-box;
+}
+
+.browser-window {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+
+    width: min(86%, 1140px);
+    height: 81%;
+
+    display: flex;
+    flex-direction: column;
+
+    background: white;
+    color: #182943;
+    color-scheme: light;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+
+    border: 3px solid #0947c5;
+    border-radius: 10px 10px 3px 3px;
+
+    box-shadow:
+        0 9px 30px rgba(3, 32, 68, 0.45),
+        0 2px 5px rgba(0, 0, 0, 0.25);
+
+    overflow: hidden;
+}
+
+.browser-window.maximized {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.browser-window button {
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+}
+
+.browser-window a {
+    color: #1256aa;
+}
+
+.browser-window :focus-visible {
+    outline: 2px solid #1972bf;
+    outline-offset: 2px;
+}
+
+
+/* ================================
+   WINDOWS XP TITLE BAR
+================================ */
+
+.browser-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    padding: 4px 5px 5px 10px;
+
+    color: white;
+
+    background: linear-gradient(to bottom,
+            #75b8ff 0%,
+            #126ced 14%,
+            #0751d4 55%,
+            #1846bb 85%,
+            #2965e4 100%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+
+    user-select: none;
+}
+
+.browser-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px #003680;
+}
+
+
+/* ================================
+   WINDOW CONTROLS
+================================ */
+
+.window-controls {
+    display: flex;
+    gap: 4px;
+}
+
+.window-controls button {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+    padding: 0;
+
+    background: linear-gradient(to bottom,
+            #a8d5ff,
+            #4b94ff 45%,
+            #1859d9 55%,
+            #3879ec);
+
+    border: 1px solid white;
+    border-radius: 5px;
+
+    color: white;
+    font: bold 18px/1 Arial;
+
+    text-shadow: 1px 1px 2px #17469d;
+
+    box-shadow:
+        inset 1px 1px 3px rgba(255, 255, 255, 0.7),
+        0 1px 2px rgba(0, 0, 0, 0.4);
+
+    transition: filter 0.15s;
+}
+
+.window-controls .close-button {
+    background: linear-gradient(#ffac8a,
+            #ec6943 45%,
+            #c9381b 55%,
+            #e64b2e);
+}
+
+.window-controls button:hover {
+    filter: brightness(1.25);
+}
+
+.window-controls button:active {
+    transform: scale(0.94);
+}
+
+
+/* ================================
+   BROWSER BODY
+================================ */
+
+.browser-body {
+    position: relative;
+    display: flex;
+    min-height: 0;
+    flex: 1;
+}
+
+
+/* ================================
+   RETRACTABLE SIDEBAR
+================================ */
+
+.browser-sidebar {
+    width: 212px;
+    flex-shrink: 0;
+    overflow-y: auto;
+
+    padding-bottom: 14px;
+
+    background: linear-gradient(140deg,
+            #8da6ee,
+            #637ecf);
+
+    border-right: 1px solid #536cb8;
+
+    text-align: left;
+}
+
+
+/* ================================
+   SIDEBAR TOOLBAR
+================================ */
+
+.sidebar-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 6px;
+    padding: 9px;
+
+    background: linear-gradient(white,
+            #e7e6d9);
+
+    border-bottom: 1px solid #65769b;
+}
+
+.sidebar-toolbar button {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+    padding: 0;
+
+    background: linear-gradient(#e4ffba,
+            #89be46 49%,
+            #468516 51%,
+            #92cb51);
+
+    border: 1px solid #719945;
+    border-radius: 50%;
+
+    font: bold 18px Arial;
+    color: white;
+    text-shadow: 0 1px #48760d;
+
+    box-shadow:
+        inset 0 1px 3px white,
+        0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-toolbar button:last-of-type {
+    margin-left: auto;
+}
+
+.sidebar-toolbar button:hover {
+    filter: brightness(1.15);
+}
+
+.address-bar {
+    width: 100%;
+    padding: 4px;
+
+    background: white;
+    border: 1px solid #a2a2a2;
+
+    color: #244267;
+    font-size: 12px;
+
+    box-shadow:
+        inset 1px 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ================================
+   SAVED AND BOOKMARK SECTIONS
+================================ */
+
+.browser-sidebar details {
+    margin: 13px 10px 0;
+
+    background: #dce4fa;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 5px 5px 0 0;
+
+    font-size: 13px;
+
+    overflow: hidden;
+}
+
+.browser-sidebar summary {
+    list-style: none;
+    cursor: pointer;
+
+    background: linear-gradient(105deg,
+            white,
+            #e7ecfa 70%,
+            #bbc9ed);
+
+    color: #244082;
+    font-weight: bold;
+
+    padding: 7px;
+    user-select: none;
+}
+
+.browser-sidebar summary::-webkit-details-marker {
+    display: none;
+}
+
+.browser-sidebar summary::after {
+    content: "⌄";
+    float: right;
+
+    width: 16px;
+    height: 16px;
+
+    text-align: center;
+    color: #4265a4;
+
+    background: linear-gradient(white,
+            #d3e0fa);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 1px 3px #6577a8;
+}
+
+.browser-sidebar details[open] summary::after {
+    content: "⌃";
+}
+
+.browser-sidebar details button,
+.browser-sidebar details a {
+    display: block;
+
+    width: 100%;
+    padding: 9px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #1e4287;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+
+    box-shadow: none;
+}
+
+.browser-sidebar details button:hover,
+.browser-sidebar details a:hover {
+    background: #f3f8ff;
+    text-decoration: underline;
+}
+
+.browser-sidebar details p {
+    padding: 8px;
+    color: #4265a4;
+}
+
+
+/* ================================
+   MAIN BROWSER PAGE
+================================ */
+
+.browser-page {
+    flex: 1;
+    min-width: 0;
+
+    background: white;
+    overflow-y: auto;
+
+    color: #222;
+}
+
+.browser-nav {
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+    padding: 9px 12px;
+
+    font-size: 13px;
+}
+
+.browser-nav button,
+.browser-nav a {
+    padding: 9px;
+
+    background: transparent;
+    border: none;
+
+    color: #1e4287;
+    font-size: 13px;
+
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.browser-nav a {
+    margin-left: auto;
+}
+
+.browser-nav button:hover,
+.browser-nav a:hover {
+    text-decoration: underline;
+}
+
+.browser-nav .sidebar-toggle {
+    padding: 5px 9px;
+
+    background: linear-gradient(white,
+            #e1e8f8);
+
+    border: 1px solid #c2cee8;
+    border-radius: 4px;
+}
+
+.browser-content {
+    width: min(90%, 540px);
+
+    margin: clamp(12px, 5vh, 60px) auto 30px;
+
+    text-align: center;
+}
+
+
+/* ================================
+   NAIVY! SEARCH ENGINE LOGO
+================================ */
+
+.naivy-logo {
+    margin: 0 0 26px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(68px, 8vw, 96px);
+    font-weight: bold;
+    line-height: 1;
+
+    letter-spacing: -0.07em;
+
+    text-shadow:
+        0 1px white,
+        0 2px rgba(0, 0, 0, 0.2),
+        2px 3px 4px rgba(20, 47, 85, 0.2);
+
+    user-select: none;
+}
+
+.naivy-logo span:nth-child(1) {
+    color: #4285f4;
+}
+
+.naivy-logo span:nth-child(2) {
+    color: #ea4335;
+}
+
+.naivy-logo span:nth-child(3) {
+    color: #fbbc05;
+}
+
+.naivy-logo span:nth-child(4) {
+    color: #4285f4;
+}
+
+.naivy-logo span:nth-child(5) {
+    color: #34a853;
+}
+
+.naivy-logo span:nth-child(6) {
+    color: #ea4335;
+}
+
+
+/* ================================
+   SEARCH BAR
+================================ */
+
+.search-form input {
+    display: block;
+
+    width: 100%;
+    height: 44px;
+
+    padding: 12px 19px;
+    margin: 0 auto 14px;
+
+    background: white;
+    color: #222;
+
+    border-radius: 28px;
+    border: 1px solid #b9cbda;
+
+    font: 16px Arial, sans-serif;
+
+    box-shadow:
+        inset 1px 2px 4px rgba(57, 87, 123, 0.16),
+        0 2px 10px rgba(34, 76, 127, 0.18);
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.search-form input::placeholder {
+    color: #9099a3;
+}
+
+.search-form input:hover {
+    border-color: #8eacce;
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: #64a6e9;
+
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.2),
+        0 0 8px rgba(100, 166, 233, 0.5);
+}
+
+
+/* ================================
+   GLOSSY GLASS BUTTONS
+================================ */
+
+.search-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.browser-window .glass-button {
+    padding: 8px 16px;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+
+    color: #17385a;
+
+    background: linear-gradient(to bottom,
+            #ffffff 0%,
+            #eaf5ff 25%,
+            #d6eaff 47%,
+            #b9d6f4 51%,
+            #eefaff 100%);
+
+    border: 1px solid #829abb;
+    border-radius: 6px;
+
+    text-shadow: 0 1px white;
+
+    box-shadow:
+        inset 0 1px 2px white,
+        0 2px 3px rgba(52, 71, 101, 0.25);
+
+    transition:
+        filter 0.15s,
+        transform 0.15s,
+        box-shadow 0.15s;
+}
+
+.browser-window .glass-button:hover {
+    filter: brightness(1.04);
+
+    border-color: #4288cd;
+
+    box-shadow:
+        inset 0 1px 2px white,
+        0 0 7px #6cbdff;
+}
+
+.browser-window .glass-button:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ================================
+   SEARCH HISTORY
+================================ */
+
+.search-history {
+    margin: 26px auto 0;
+
+    border-top: 1px solid #dce6ed;
+}
+
+.search-history .history-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #26374c;
+
+    font-size: 16px;
+    text-align: left;
+
+    transition: background 0.15s;
+}
+
+.search-history .history-item:hover {
+    background: #edf5fc;
+}
+
+
+/* Clock icons */
+
+.history-clock {
+    position: relative;
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid #8795a6;
+    border-radius: 50%;
+
+    background: linear-gradient(white,
+            #d3dfe9);
+
+    box-shadow:
+        inset 0 1px 2px white,
+        0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.history-clock::after {
+    content: "";
+    position: absolute;
+
+    left: 7px;
+    top: 2px;
+
+    width: 4px;
+    height: 6px;
+
+    border: solid #566880;
+    border-width: 0 0 1px 1px;
+}
+
+
+/* View all projects */
+
+.browser-window .view-all {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+
+    background: transparent;
+    border: none;
+
+    font-size: 14px;
+    color: #1256aa;
+}
+
+.browser-window .view-all:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================
+   SEARCH RESULTS
+================================ */
+
+.search-results {
+    margin-top: 26px;
+
+    border-top: 1px solid #dce6ed;
+
+    text-align: left;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.browser-window .back-button {
+    padding: 12px 0;
+
+    background: transparent;
+    border: none;
+
+    color: #1256aa;
+    font-size: 14px;
+}
+
+.browser-window .back-button:hover {
+    text-decoration: underline;
+}
+
+.result-count {
+    margin: 0 0 12px;
+
+    color: #68788a;
+    font-size: 13px;
+}
+
+.search-result {
+    padding-bottom: 16px;
+}
+
+.project-card {
+    padding: 16px 0;
+
+    border-top: 1px solid #dae3ec;
+}
+
+.project-card h2 {
+    margin: 0 0 4px;
+
+    color: #1649a0;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.project-card span {
+    color: #187345;
+    font-size: 13px;
+}
+
+.project-card p {
+    margin: 6px 0;
+
+    font-size: 14px;
+    color: #354354;
+}
+
+.project-card a {
+    color: #1a58ae;
+    text-decoration: underline;
+}
+
+.project-card a:hover {
+    color: #6398df;
+}
+
+
+/* ================================
+   ABOUT ME
+================================ */
+
+.about-section {
+    line-height: 1.7;
+    color: #354354;
+}
+
+.about-section h2 {
+    font-size: 24px;
+    color: #174982;
+}
+
+.about-section p {
+    margin: 16px 0;
+    font-size: 15px;
+}
+
+.about-section button {
+    margin-top: 12px;
+}
+
+
+/* ================================
+   MINIMIZED WINDOW
+================================ */
+
+.browser-reopen {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+
+    padding: 10px 16px;
+
+    background: linear-gradient(white,
+            #d6eaff 47%,
+            #b9d6f4 51%,
+            #eefaff);
+
+    border: 1px solid #829abb;
+    border-radius: 6px;
+
+    color: #17385a;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 2px white,
+        0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================================
+   MOBILE RESPONSIVENESS
+================================ */
+
+@media (max-width: 700px) {
+    .browser-window {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .browser-sidebar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 2;
+
+        box-shadow:
+            4px 0 10px rgba(17, 34, 51, 0.4);
+    }
+
+    .browser-nav {
+        padding: 9px 4px;
+        gap: 0;
+    }
+
+    .browser-nav button,
+    .browser-nav a {
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .browser-content {
+        margin-top: 24px;
+    }
+
+    .search-form input {
+        font-size: 14px;
+        padding-inline: 12px;
+    }
+
+    .browser-window .glass-button {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .search-history .history-item {
+        font-size: 14px;
+    }
+}
