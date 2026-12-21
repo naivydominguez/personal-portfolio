@@ -46,7 +46,7 @@ function LoginScreen({ onLogin }) {
           </button>
           <input
             type="password"
-            placeholder="Enter password"
+            placeholder="Password"
             aria-label="Password"
             onChange={handlePasswordChange}
             value={password}
