@@ -1,0 +1,430 @@
+/* ========================================
+   PROFILE CONTAINER
+======================================== */
+
+.naivy-profile {
+    width: min(100%, 640px);
+    margin: 0 auto 30px;
+    padding: 10px 0;
+
+    font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #263954;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   PROFILE HEADING
+======================================== */
+
+.naivy-profile h2 {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+
+    font-size: 26px;
+    font-weight: 500;
+    color: #174698;
+
+    border-bottom: 1px solid #c4d6ee;
+
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.naivy-profile h3 {
+    margin: 12px 0 4px;
+
+    font-size: 16px;
+    font-weight: 600;
+    color: #214788;
+}
+
+
+/* ========================================
+   PARAGRAPHS
+======================================== */
+
+.naivy-profile p {
+    margin: 0 0 16px;
+    line-height: 1.65;
+}
+
+.naivy-profile strong {
+    color: #183968;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   LINKS
+======================================== */
+
+.naivy-profile a {
+    color: #1256b0;
+    text-decoration: none;
+}
+
+.naivy-profile a:hover {
+    color: #003b91;
+    text-decoration: underline;
+}
+
+.naivy-profile a:visited {
+    color: #674599;
+}
+
+
+/* ========================================
+   PROFILE ACTIONS
+======================================== */
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+
+/* ========================================
+   GLOSSY BUTTONS
+======================================== */
+
+.naivy-profile .glass-button {
+    padding: 8px 16px;
+
+    border: 1px solid #7899bd;
+    border-radius: 5px;
+
+    background: linear-gradient(to bottom,
+            #ffffff 0%,
+            #edf7ff 45%,
+            #c4dff5 50%,
+            #e6f5ff 100%);
+
+    color: #17395c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    text-shadow: 0 1px 0 white;
+
+    box-shadow:
+        inset 0 1px 0 white,
+        inset 0 -1px 0 rgba(255, 255, 255, 0.8),
+        0 2px 3px rgba(0, 35, 70, 0.2);
+
+    cursor: pointer;
+
+    transition:
+        filter 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.naivy-profile .glass-button:hover {
+    border-color: #3c8acb;
+
+    background: linear-gradient(to bottom,
+            #ffffff 0%,
+            #e1f5ff 45%,
+            #a6d8f9 50%,
+            #d7f4ff 100%);
+
+    box-shadow:
+        inset 0 1px 0 white,
+        0 0 6px rgba(73, 167, 255, 0.6);
+
+    filter: brightness(1.03);
+}
+
+.naivy-profile .glass-button:active {
+    background: linear-gradient(to bottom,
+            #a6cce9,
+            #dcedfa);
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 50, 100, 0.3);
+
+    transform: translateY(1px);
+}
+
+.naivy-profile button:focus-visible,
+.naivy-profile a:focus-visible,
+.naivy-profile summary:focus-visible {
+    outline: 2px solid #3388dd;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   COLLAPSIBLE INFORMATION SECTIONS
+======================================== */
+
+.naivy-profile details {
+    margin: 14px 0;
+
+    background: #ffffff;
+
+    border: 1px solid #afc6e6;
+    border-radius: 5px;
+
+    box-shadow: 0 1px 3px rgba(30, 65, 110, 0.12);
+}
+
+.naivy-profile summary {
+    padding: 8px 12px;
+
+    background: linear-gradient(to bottom,
+            #ffffff,
+            #e1ecfc);
+
+    border-radius: 5px;
+
+    color: #214789;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.naivy-profile summary:hover {
+    background: linear-gradient(to bottom,
+            #ffffff,
+            #cce5ff);
+
+    color: #0b54af;
+}
+
+.naivy-profile details[open] summary {
+    border-bottom: 1px solid #c4d6ee;
+    border-radius: 5px 5px 0 0;
+}
+
+.naivy-profile details p {
+    margin: 12px 16px;
+}
+
+.naivy-profile details h3 {
+    margin: 14px 16px 4px;
+}
+
+.naivy-profile details ul {
+    margin: 8px 16px 16px;
+    padding-left: 20px;
+}
+
+.naivy-profile details li {
+    margin-bottom: 6px;
+}
+
+
+/* ========================================
+   EDUCATION AND EXPERIENCE
+======================================== */
+
+.profile-entry {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid #dce5f2;
+}
+
+.profile-entry:last-child {
+    border-bottom: none;
+}
+
+.naivy-profile .profile-entry h3 {
+    margin: 0 0 4px;
+}
+
+.naivy-profile .profile-entry p {
+    margin: 4px 0;
+}
+
+.profile-date {
+    display: block;
+
+    font-size: 12px;
+    color: #596e8a;
+}
+
+
+/* ========================================
+   TECHNICAL SKILLS
+======================================== */
+
+.profile-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    padding: 14px;
+}
+
+.skill-tag {
+    padding: 4px 10px;
+
+    background: linear-gradient(to bottom,
+            #ffffff,
+            #e0edfc);
+
+    border: 1px solid #b5cce8;
+    border-radius: 4px;
+
+    color: #244b80;
+    font-size: 12px;
+
+    box-shadow: inset 0 1px 0 white;
+}
+
+
+/* ========================================
+   CONTACT LINKS
+======================================== */
+
+.profile-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 24px;
+    padding-top: 16px;
+
+    border-top: 1px solid #d0dff1;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   RESUME VIEWER
+======================================== */
+
+.resume-viewer {
+    width: min(95vw, 850px);
+    height: 90dvh;
+
+    margin: auto;
+    padding: 0;
+
+    background: #f6f5ef;
+
+    border: 3px solid #074dc6;
+    border-radius: 9px 9px 0 0;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    color: #172e52;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.resume-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-viewer::backdrop {
+    background: rgba(0, 25, 65, 0.4);
+}
+
+.resume-viewer header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 5px 9px;
+
+    color: white;
+    font-weight: bold;
+
+    text-shadow: 1px 1px 2px #002a76;
+
+    background: linear-gradient(to bottom,
+            #65aeff,
+            #0767e3 25%,
+            #083eb1 90%,
+            #357aff);
+}
+
+.resume-viewer header button {
+    width: 26px;
+    height: 26px;
+
+    padding: 0;
+
+    background: linear-gradient(to bottom,
+            #ffbf98,
+            #e24019 55%,
+            #a92910);
+
+    border: 1px solid white;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.resume-viewer header button:hover {
+    filter: brightness(1.2);
+}
+
+.resume-viewer>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding: 10px;
+
+    border-bottom: 1px solid #aaa;
+}
+
+.resume-viewer iframe {
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    border: none;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 700px) {
+    .naivy-profile {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .naivy-profile h2 {
+        font-size: 23px;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions .glass-button {
+        width: 100%;
+    }
+
+    .profile-contact {
+        gap: 12px;
+    }
+
+    .resume-viewer {
+        width: 96vw;
+        height: 85dvh;
+    }
+}

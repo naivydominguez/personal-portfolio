@@ -2,6 +2,7 @@ import { useState } from "react";
 import projects from "../data/projects";
 import ProjectList from "./ProjectList";
 import "../styles/Browser.css";
+import Profile from "./Profile";
 
 function Browser() {
   // Search state
@@ -61,7 +62,8 @@ function Browser() {
       project.title.toLowerCase().includes(normalizedQuery) ||
       project.category.toLowerCase().includes(normalizedQuery) ||
       project.technologies.join(" ").toLowerCase().includes(normalizedQuery) ||
-      project.description.toLowerCase().includes(normalizedQuery),
+      project.description.toLowerCase().includes(normalizedQuery) ||
+      project.status?.toLowerCase().includes(normalizedQuery),
   );
 
   // Handle search
@@ -278,27 +280,7 @@ function Browser() {
             {/* About me */}
 
             {about ? (
-              <div className="about-section">
-                <h2>Naivy Dominguez</h2>
-
-                <p>
-                  I'm studying Computer Science at UIUC, with interests in
-                  software engineering, backend development, robotics and
-                  autonomous systems.
-                </p>
-
-                <p>
-                  I created this little corner of the internet to bring back the
-                  technological optimism of the early 2000s.
-                </p>
-
-                <button
-                  className="glass-button"
-                  onClick={() => navigate("projects")}
-                >
-                  Explore my projects
-                </button>
-              </div>
+              <Profile onProjects={() => navigate("projects")} />
             ) : (
               <>
                 {/* Search form */}
