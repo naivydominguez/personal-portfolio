@@ -54,10 +54,18 @@ function LoginScreen({ onLogin }) {
           <button type="submit" aria-label="Log in">
             ➜
           </button>
+          
         </form>
 
-        {showHint && <p>Password hint: HelloWorld</p>}
-        {error && <p role="alert">{error}</p>}
+        { /* Password message */}
+        <div className="login-message" aria-live="polite"> 
+            {showHint && <p>Password hint: HelloWorld</p>}
+            {error && <p role="alert">{error}</p>}
+
+        </div>
+         
+         {/* Guest access */}
+        <button className="continue-button" type="button" onClick={onLogin}>Continue as a guest</button>
       </div>
     </div>
   );
